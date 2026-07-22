@@ -1,4 +1,7 @@
-﻿
+﻿using EmployeeManagementConsole.Models;
+using EmployeeManagementConsole.Services;
+
+
 // emp.Id=101;
 // emp.Name="Shiva";
 // emp.Department="CSE";
@@ -23,8 +26,8 @@
 
 Console.WriteLine("Welcome to Employee Management System");
 
+EmployeeService employeeService= new EmployeeService();
 
-List<Employee> employees = new List<Employee>();
 
 while (true)
 {
@@ -61,7 +64,7 @@ while (true)
             Console.Write("Enter Email: ");
             emp.Email = Console.ReadLine();
 
-            employees.Add(emp);
+            employeeService.AddEmployee(emp);
 
             Console.WriteLine("Employee Added Successfully!");
 
@@ -71,7 +74,9 @@ while (true)
 
         case 2:
         {
-            foreach (Employee e in employees)
+            //List<Employee> employees=employeeService.GetEmployees();
+
+            foreach (Employee e in employeeService.GetEmployees())
             {
                 Console.WriteLine($"Id: {e.Id}, Name: {e.Name}, Department: {e.Department}, Salary: {e.Salary}, Email: {e.Email}");
             }
@@ -84,30 +89,21 @@ while (true)
         {
             Console.Write("Enter Employee Id to Search: ");
             int searchId = Convert.ToInt32(Console.ReadLine());
+            Employee? employee= employeeService.GetEmployeeById(searchId);
 
-            bool found = false;
-
-            foreach (Employee e in employees)
+            if (employee!=null)
             {
-                if (e.Id == searchId)
-                {
-                    found = true;
-
-                    Console.WriteLine($"Id: {e.Id}");
-                    Console.WriteLine($"Name: {e.Name}");
-                    Console.WriteLine($"Department: {e.Department}");
-                    Console.WriteLine($"Salary: {e.Salary}");
-                    Console.WriteLine($"Email: {e.Email}");
-
-                    break;
-                }
+                Console.WriteLine($"Id: {employee.Id}");
+                Console.WriteLine($"Name: {employee.Name}");
+                Console.WriteLine($"Department: {employee.Department}");
+                Console.WriteLine($"Salary: {employee.Salary}");
+                Console.WriteLine($"Email: {employee.Email}");
             }
-
-            if (!found)
+            else
             {
                 Console.WriteLine("Employee Not Found");
+                  
             }
-
             break;
         }
 
@@ -116,27 +112,14 @@ while (true)
         {
             Console.Write("Enter Employee Id to Update Salary: ");
             int salaryUpdateId = Convert.ToInt32(Console.ReadLine());
-
-            bool found = false;
-
-            foreach (Employee e in employees)
+            Console.Write("Enter Updated Salary: ");
+            decimal updatedSalary = Convert.ToDecimal(Console.ReadLine());
+            bool isUpdated=employeeService.UpdateSalary(salaryUpdateId,updatedSalary);
+            if(isUpdated)
             {
-                if (e.Id == salaryUpdateId)
-                {
-                    found = true;
-
-                    Console.Write("Enter Updated Salary: ");
-                    decimal updatedSalary = Convert.ToDecimal(Console.ReadLine());
-
-                    e.Salary = updatedSalary;
-
-                    Console.WriteLine("Salary Updated Successfully!");
-
-                    break;
-                }
+                Console.WriteLine("Salary updated successfully");
             }
-
-            if (!found)
+            else
             {
                 Console.WriteLine("Employee Not Found");
             }
@@ -150,26 +133,15 @@ while (true)
             Console.WriteLine("Enter employee Id to delete:");
             int deleteId=Convert.ToInt32(Console.ReadLine());
 
-            bool found=false;
-            Employee? employeeToDelete=null;
-            foreach(Employee e in employees)
+            bool isDeleted=employeeService.DeleteEmployee(deleteId);
+
+            if(isDeleted)
             {
-                if(e.Id==deleteId)
-                {
-                    found=true;
-                    employeeToDelete=e;
-                    break;
-                }
-            }
-            if(found)
-            {
-                employees.Remove(employeeToDelete!);
                 Console.WriteLine("Employee deleted successfully");
             }
             else{
                 Console.WriteLine("Employee not found, verify once?");
             }
-
             break;
         }
 

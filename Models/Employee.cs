@@ -1,3 +1,5 @@
+namespace EmployeeManagementConsole.Models;
+
 public class Employee{
     public int Id {get;set;}
     public string Name {get; set;} =""; //example for non-nullable - value is mandatory

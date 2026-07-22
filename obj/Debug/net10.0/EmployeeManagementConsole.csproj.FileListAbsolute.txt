@@ -1,0 +1,15 @@
+/workspaces/EmployeeManagementConsole/bin/Debug/net10.0/EmployeeManagementConsole
+/workspaces/EmployeeManagementConsole/bin/Debug/net10.0/EmployeeManagementConsole.deps.json
+/workspaces/EmployeeManagementConsole/bin/Debug/net10.0/EmployeeManagementConsole.runtimeconfig.json
+/workspaces/EmployeeManagementConsole/bin/Debug/net10.0/EmployeeManagementConsole.dll
+/workspaces/EmployeeManagementConsole/bin/Debug/net10.0/EmployeeManagementConsole.pdb
+/workspaces/EmployeeManagementConsole/obj/Debug/net10.0/EmployeeManagementConsole.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/EmployeeManagementConsole/obj/Debug/net10.0/EmployeeManagementConsole.AssemblyInfoInputs.cache
+/workspaces/EmployeeManagementConsole/obj/Debug/net10.0/EmployeeManagementConsole.AssemblyInfo.cs
+/workspaces/EmployeeManagementConsole/obj/Debug/net10.0/EmployeeManagementConsole.csproj.CoreCompileInputs.cache
+/workspaces/EmployeeManagementConsole/obj/Debug/net10.0/EmployeeManagementConsole.sourcelink.json
+/workspaces/EmployeeManagementConsole/obj/Debug/net10.0/EmployeeManagementConsole.dll
+/workspaces/EmployeeManagementConsole/obj/Debug/net10.0/refint/EmployeeManagementConsole.dll
+/workspaces/EmployeeManagementConsole/obj/Debug/net10.0/EmployeeManagementConsole.pdb
+/workspaces/EmployeeManagementConsole/obj/Debug/net10.0/EmployeeManagementConsole.genruntimeconfig.cache
+/workspaces/EmployeeManagementConsole/obj/Debug/net10.0/ref/EmployeeManagementConsole.dll

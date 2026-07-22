@@ -51,21 +51,50 @@ while (true)
         case 1:
         {
             Employee emp = new Employee();
+            int id;
 
             Console.Write("Enter Id: ");
-            emp.Id = Convert.ToInt32(Console.ReadLine());
+            while(!int.TryParse(Console.ReadLine(),out id))
+            {
+                Console.Write("Invalid Employee ID! please enter Id again:");
+            }
+            emp.Id=id;
 
+            string? name;
             Console.Write("Enter Name: ");
-            emp.Name = Console.ReadLine()!;
+            name = Console.ReadLine();
+            while(string.IsNullOrWhiteSpace(name)||name.Any(char.IsDigit)){
+                Console.WriteLine("name cannot be empty or spaces. Enter name again:");
+                name=Console.ReadLine();
+            }
+            emp.Name=name;
 
+            string? department;
             Console.Write("Enter Department: ");
-            emp.Department = Console.ReadLine()!;
+            department = Console.ReadLine();
+            while(string.IsNullOrWhiteSpace(department)||department.Any(char.IsDigit)){
+                Console.WriteLine("name cannot be empty or spaces. Enter department again:");
+                department=Console.ReadLine();
+            }
+            emp.Department=department;
 
+            decimal salary;
             Console.Write("Enter Salary: ");
-            emp.Salary = Convert.ToDecimal(Console.ReadLine());
+            while(!decimal.TryParse(Console.ReadLine(),out salary)|| salary<=0)
+            {
+                Console.WriteLine("Invalid salary");
+            }
+            emp.Salary=salary;
 
+            string? email;
             Console.Write("Enter Email: ");
-            emp.Email = Console.ReadLine();
+            email = Console.ReadLine();
+            while(string.IsNullOrWhiteSpace(email)||!email.Contains("@")||!email.Contains(".")||!email.Contains("@gmail.com"))
+            {
+                Console.WriteLine("Invalid Email.Enter email again:");
+                email=Console.ReadLine();
+            }
+            emp.Email=email;
 
             employeeService.AddEmployee(emp);
 
@@ -90,22 +119,38 @@ while (true)
 
         case 3:
         {
+            // Console.Write("Enter Employee Id to Search: ");
+            // int searchId = Convert.ToInt32(Console.ReadLine());
+            // Employee? employee= employeeService.GetEmployeeById(searchId);
+
+            // if (employee!=null)
+            // {
+            //     Console.WriteLine($"Id: {employee.Id}");
+            //     Console.WriteLine($"Name: {employee.Name}");
+            //     Console.WriteLine($"Department: {employee.Department}");
+            //     Console.WriteLine($"Salary: {employee.Salary}");
+            //     Console.WriteLine($"Email: {employee.Email}");
+            // }
+            // else
+            // {
+            //     Console.WriteLine("Employee Not Found");
+                  
+            // }
+            // break;
             Console.Write("Enter Employee Id to Search: ");
             int searchId = Convert.ToInt32(Console.ReadLine());
-            Employee? employee= employeeService.GetEmployeeById(searchId);
 
-            if (employee!=null)
-            {
+            try{
+                Employee employee= employeeService.GetEmployeeById(searchId);
                 Console.WriteLine($"Id: {employee.Id}");
                 Console.WriteLine($"Name: {employee.Name}");
                 Console.WriteLine($"Department: {employee.Department}");
                 Console.WriteLine($"Salary: {employee.Salary}");
                 Console.WriteLine($"Email: {employee.Email}");
             }
-            else
+            catch(Exception ex)
             {
-                Console.WriteLine("Employee Not Found");
-                  
+               Console.WriteLine(ex.Message); 
             }
             break;
         }

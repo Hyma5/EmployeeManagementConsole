@@ -37,7 +37,10 @@ while (true)
     Console.WriteLine("3. Search Employee By Id");
     Console.WriteLine("4. Update Salary");
     Console.WriteLine("5. Delete Employee");
-    Console.WriteLine("6. Exit");
+    Console.WriteLine("6. Search Employee By Name");
+    Console.WriteLine("7. Search Employee By Department:"); 
+    Console.WriteLine("8. Sort Employee By Salary :"); 
+    Console.WriteLine("9. Exit");
 
     Console.Write("Enter your choice: ");
 
@@ -144,14 +147,59 @@ while (true)
             }
             break;
         }
-
-
         case 6:
+        {
+            Console.Write("Enter Employee Name to Search: ");
+            string searchName = Console.ReadLine() ?? "";
+            Employee? employee= employeeService.GetEmployeeByName(searchName);
+
+            if (employee!=null)
+            {
+                Console.WriteLine($"Id: {employee.Id}");
+                Console.WriteLine($"Name: {employee.Name}");
+                Console.WriteLine($"Department: {employee.Department}");
+                Console.WriteLine($"Salary: {employee.Salary}");
+                Console.WriteLine($"Email: {employee.Email}");
+            }
+            else
+            {
+                Console.WriteLine("Employee Not Found");
+                  
+            }
+            break;
+        }
+        case 7:{
+            Console.WriteLine("Enter department:");
+            string searchDepartment=Console.ReadLine()?? "";
+            List<Employee> employees= employeeService.GetEmployeesByDepartment(searchDepartment);
+            if(employees.Count>0)
+            {
+                foreach (Employee e in employees)
+                    {
+                        Console.WriteLine($"Id: {e.Id}, Name: {e.Name}, Department: {e.Department}, Salary: {e.Salary}, Email: {e.Email}");
+                    }
+            }
+            else{
+                Console.WriteLine("No employees found");
+            }
+            break;
+        }
+
+        
+        case 8:
+        {
+            List<Employee> sortedEmployees=employeeService.GetEmployeeSortedBySalary();
+            foreach(Employee employee in sortedEmployees){
+                Console.WriteLine($"Id: {employee.Id}, Name: {employee.Name}, Department: {employee.Department}, Salary: {employee.Salary}, Email: {employee.Email}");
+            }
+            break;
+
+        }
+        case 9:
         {
             Console.WriteLine("Exiting Application...");
             return;
         }
-
 
         default:
         {

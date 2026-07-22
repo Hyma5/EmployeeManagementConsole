@@ -44,4 +44,33 @@ public class EmployeeService
         }
         return false;
     }
+    public Employee? GetEmployeeByName(string Name)
+    {
+        foreach(Employee e in employees)
+        {
+            if(e.Name.Equals(Name,StringComparison.OrdinalIgnoreCase)) //case-Insensitive
+            {
+                return e;
+            }
+        }
+        return null;
+    }
+    public List<Employee> GetEmployeesByDepartment(string Department)
+    {
+       List<Employee> empListByDepartWise=new List<Employee>();
+       foreach(Employee e in employees)
+       {
+        if(e.Department.Equals(Department,StringComparison.OrdinalIgnoreCase))
+        {
+            empListByDepartWise.Add(e);
+        }
+       }
+       return empListByDepartWise;
+    }
+    public List<Employee> GetEmployeeSortedBySalary()
+    {
+        List<Employee> sortedEmployees=new List<Employee>(employees);
+        sortedEmployees.Sort((e1,e2)=>e1.Salary.CompareTo(e2.Salary));
+        return sortedEmployees;
+    }
 }

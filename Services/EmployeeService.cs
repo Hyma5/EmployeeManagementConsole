@@ -1,17 +1,44 @@
 using EmployeeManagementConsole.Models;
-
+using EmployeeManagementConsole.Data;
+using Microsoft.Data.SqlClient;
 namespace EmployeeManagementConsole.Services;
 
 public class EmployeeService
 {
     private List<Employee> employees = new List<Employee>();
+    private DatabaseConnection databaseConnection = new DatabaseConnection();
     public void AddEmployee(Employee employee)
     {
         employees.Add(employee);
     }
     public List<Employee> GetEmployees()
     {
-        return employees;
+        List<Employee> employeeList = new List<Employee>();
+        using (SqlConnection connection = databaseConnection.GetConnection())
+        {
+            connection.Open();
+
+            string query = "select * from Employees";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            SqlDataReader reader = command.ExecuteReader();
+
+            while(reader.Read())
+            {
+                Employee employee = new Employee();
+
+                employee.Id = Convert.ToInt32(reader["Id"]);
+                employee.Name = reader["Name"]?.ToString()?? "";
+                employee.Department = reader["Department"]?.ToString()?? "";
+                employee.Salary = Convert.ToDecimal(reader["Salary"]);
+                employee.Email = reader["Email"].ToString();
+
+                employeeList.Add(employee);
+            }
+
+        }
+        return employeeList;
     }
     public Employee GetEmployeeById(int Id)
     {

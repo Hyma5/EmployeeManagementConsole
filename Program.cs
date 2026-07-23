@@ -1,5 +1,7 @@
 ﻿using EmployeeManagementConsole.Models;
 using EmployeeManagementConsole.Services;
+using EmployeeManagementConsole.Data;
+using Microsoft.Data.SqlClient;
 
 
 // emp.Id=101;
@@ -23,6 +25,12 @@ using EmployeeManagementConsole.Services;
 // emp.Salary=Convert.ToDecimal(Console.ReadLine());
 // Console.Write("Enter Email");
 // emp.Email=Console.ReadLine();
+
+DatabaseConnection databaseConnection = new DatabaseConnection();
+SqlConnection connection = databaseConnection.GetConnection();
+connection.Open();
+Console.WriteLine("Database connected successfully!");
+connection.Close();
 
 Console.WriteLine("Welcome to Employee Management System");
 

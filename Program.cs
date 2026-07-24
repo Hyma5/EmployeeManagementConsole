@@ -204,23 +204,21 @@ while (true)
         {
             Console.Write("Enter Employee Name to Search: ");
             string searchName = Console.ReadLine() ?? "";
-            Employee? employee= employeeService.GetEmployeeByName(searchName);
+            List<Employee> employees= employeeService.GetEmployeeByName(searchName);
 
-            if (employee!=null)
-            {
-                Console.WriteLine($"Id: {employee.Id}");
-                Console.WriteLine($"Name: {employee.Name}");
-                Console.WriteLine($"Department: {employee.Department}");
-                Console.WriteLine($"Salary: {employee.Salary}");
-                Console.WriteLine($"Email: {employee.Email}");
+                if (employees.Count > 0)
+                {
+                    foreach (Employee e in employees)
+                    {
+                        Console.WriteLine($"Id: {e.Id}, Name: {e.Name}, Department: {e.Department}, Salary: {e.Salary}, Email: {e.Email}");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("No employees found");
+                }
+                break;
             }
-            else
-            {
-                Console.WriteLine("Employee Not Found");
-                  
-            }
-            break;
-        }
         case 7:{
             Console.WriteLine("Enter department:");
             string searchDepartment=Console.ReadLine()?? "";
